@@ -342,6 +342,19 @@ static void test_second_batch(void)
     SHOWS("a2.jpg", "a5.jpg", "a6.jpg", "a7.jpg", "a8.jpg");
 }
 
+static void test_drive_mode_cut_off(void)
+{
+    new_card("photos of a drive mode cut off count at the next eject", ORDER_ALPHABETICAL);
+    put_old5();
+    SHOWS("a1.jpg", "a3.jpg");
+    images_remember_photos();
+    put("a8.jpg", 100);
+    images_remember_photos(); // no images_find_new() before: the cable was pulled
+    put("a2.jpg", 100);
+    images_find_new();
+    SHOWS("a2.jpg", "a8.jpg", "a5.jpg");
+}
+
 static void test_batch_kept(void)
 {
     new_card("drive mode without additions keeps the batch", ORDER_ALPHABETICAL);
@@ -441,6 +454,7 @@ static void test_photo_cap(void)
     put_many(MAX_KEYS);
     images_remember_photos();
     expect_file(PHOTOS_FILE, true);
+    images_find_new();
     put("c999.jpg", 100);
     images_remember_photos();
     expect_file(PHOTOS_FILE, false);
@@ -836,6 +850,7 @@ int main(void)
     test_empty_card_random();
     test_replaced();
     test_second_batch();
+    test_drive_mode_cut_off();
     test_batch_kept();
     test_batch_deleted();
     test_batch_random();

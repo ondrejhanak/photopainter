@@ -22,7 +22,8 @@ bool images_is_image(const FILINFO *fno);
 // Remember images_path as shown, so the next selection continues after it
 void images_save_shown(void);
 // Before the computer gets the card: save the list of photos, so images_find_new() can tell which
-// were added. Uses the work memory.
+// were added. A list left by a drive mode cut off before images_find_new() (cable pulled) is kept, so
+// the photos added then still count as new. Uses the work memory.
 void images_remember_photos(void);
 // After drive mode: the photos added since images_remember_photos() are shown first, from the next
 // selection on. Without additions, new photos of an earlier drive mode not shown yet stay first.

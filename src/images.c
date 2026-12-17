@@ -276,6 +276,13 @@ void images_save_shown(void)
 void images_remember_photos(void)
 {
     sdcard_mount();
+    FILINFO fno;
+    if (f_stat(PHOTOS_FILE, &fno) == FR_OK)
+    { // images_find_new() deletes the list, so this one is from a drive mode cut off before it
+        printf("photo list: kept from an unfinished drive mode\r\n");
+        sdcard_unmount();
+        return;
+    }
     size_t count = cache_root_keys(new_keys, MAX_KEYS);
     bool ok = false;
     if (count != SIZE_MAX)
