@@ -16,8 +16,7 @@ and to develop.
 
 - **Photos straight from your phone or camera:** copy JPEGs to the card and the frame converts them
   itself, once.
-- **No need to take the card out:** with a computer connected, hold the button for 3 seconds and the
-  card shows up as a USB drive.
+- **No need to take the card out:** with a computer connected and unlocked, hold the button for 3 seconds and the card shows up as a USB drive.
 - **New photos first**, then the rest in random order (or by name), with no skips or repeats.
 - **Settings in a text file on the card** (`settings.ini`): interval, order, orientation, date, bar
   color, language.
