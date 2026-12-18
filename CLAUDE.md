@@ -68,8 +68,7 @@ The frame is usually connected over USB, so flashing and logs need no button pre
 
 ## Project Architecture
 
-See docs/development.md for the architecture and program flow, docs/hardware.md for hardware behavior
-(power, wake-up, RTC, USB mode), docs/changes.md for what differs from the original firmware.
+See docs/development.md for the architecture and program flow, docs/hardware.md for hardware behavior (power, wake-up, RTC, USB mode), CHANGELOG.md for what changed in each release (fixed bugs included).
 
 ## Conventions
 

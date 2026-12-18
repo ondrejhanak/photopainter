@@ -32,11 +32,7 @@ Get the firmware from [Releases](https://github.com/ondrejhanak/photopainter/rel
 file per display: `photopainter-7color-<version>.uf2` if your frame shows 7 colors, or
 `photopainter-6color-<version>.uf2` if it shows 6 (the PhotoPainter (B)).
 
-Hold **BOOT** while you plug the frame into your computer (or, if it's already plugged in, hold
-**BOOT**, press and release **RUN**, then let go of **BOOT**). A drive appears: `RPI-RP2` on the 7-color
-frame, `RP2350` on the 6-color one, so the drive name also tells you which file you need. Copy the
-`.uf2` onto it and the frame restarts with the new firmware. A file meant for the other model is
-refused. Your photos, settings and converted photos on the SD card stay as they are.
+Hold **BOOT** while you plug the frame into your computer (or, if it's already plugged in, hold **BOOT**, press and release **RUN**, then let go of **BOOT**). A drive appears: `RPI-RP2` on the 7-color frame, `RP2350` on the 6-color one, so the drive name also tells you which file you need. Copy the `.uf2` onto it and the frame restarts with the new firmware. A file meant for the other model is refused. Your photos, settings and converted photos on the SD card stay as they are. The "USB Drive" screen shows the firmware version, so you can check that the update worked.
 
 ## Photos & SD card
 
@@ -47,8 +43,7 @@ refused. Your photos, settings and converted photos on the SD card stay as they 
 | `.photopainter/` | The frame's own state and converted photos (hidden) |
 | `.photopainter/log.csv` | Wake log: one line per photo change, drive session or battery event ([docs/wake-log.md](docs/wake-log.md)) |
 
-Photos play in random order, or by name if you prefer; the ones you've just copied over USB come
-first. Adding or removing photos never makes the frame skip or repeat one.
+Photos play in random order, or by name (`Photo 2` before `Photo 10`) if you prefer; the ones you've just copied over USB come first. Adding or removing photos never makes the frame skip or repeat one.
 
 ### settings.ini
 
@@ -78,16 +73,11 @@ language = en
 
 ### Photos
 
-Copy JPEGs just as they come, without resizing or converting them. Photos in the frame's orientation
-fill the screen (trimmed a little at the edges); the others are shown whole, with bars
-in white or black (`bars` in `settings.ini`) to match the frame's mount. The frame converts each photo
-the first time it's due, which takes up to about 40 s for a 24-megapixel photo, and usually that
-happens while the previous photo is still on screen. It can't show progressive or CMYK JPEGs, or
-HEIC (an iPhone's default; the Photos app exports JPEG).
+Copy JPEGs just as they come, without resizing, rotating or converting them: photos taken with the phone turned are shown upright. Photos in the frame's orientation fill the screen (trimmed a little at the edges); the others are shown whole, with bars in white or black (`bars` in `settings.ini`) to match the frame's mount. The frame converts each photo the first time it's due, dithering it against the panel's real inks, which takes up to about 40 s for a 24-megapixel photo, and usually that happens while the previous photo is still on screen. It can't show progressive or CMYK JPEGs, or HEIC (an iPhone's default; the Photos app exports JPEG). With `show_date = yes`, photos without a camera date show none.
 
 ## More
 
-- [Changes from the original firmware](docs/changes.md), including the bugs fixed
+- [Changelog](CHANGELOG.md): what changed in each release
 - [Hardware and how the frame behaves](docs/hardware.md)
 - [Development](docs/development.md): build, flash, tests, architecture
 - [Wake log](docs/wake-log.md) on the card

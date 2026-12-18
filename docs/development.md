@@ -27,6 +27,8 @@ onto the `RPI-RP2` (or `RP2350`) drive. The PhotoPainter (B)'s factory firmware 
 The firmware prints its version at boot: the nearest `v*` tag (`git describe`), e.g. `v1.0.0`, or
 `v1.0.0-3-g725e442` between tags and `-dirty` with uncommitted changes (`tools/version.py`).
 
+On USB the firmware takes test commands over the serial port, so device tests need no button presses: `n` shows the next image like a short KEY press, `d` enters drive mode like a long press (ignored in drive mode; eject leaves it). `tools/serial_log.py` sends them and logs the output.
+
 ## Tests
 
 `tools/jpeg_host/` (JPEG conversion) and `tools/images_host/` (photo selection, cache cleanup) run the
